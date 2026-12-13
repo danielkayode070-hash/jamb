@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Create account – {site}</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@700;800&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+    <main class="auth">
+        <div class="auth-card">
+            <a href="index.html" class="brand" style="margin-bottom:1rem">
+                <span data-logo class="brand-mark" aria-hidden="true">J</span><span data-site-name>JAMB Prep</span>
+            </a>
+            <h1 style="font-size:1.8rem">Create your free account</h1>
+            <div id="msg" role="alert"></div>
+            <form id="form" novalidate>
+                <div class="field">
+                    <label for="name">Full name</label>
+                    <input class="input" id="name" name="name" autocomplete="name" required>
+                    <div class="err" data-err="name"></div>
+                </div>
+                <div class="field">
+                    <label for="email">Email</label>
+                    <input class="input" id="email" name="email" type="email" autocomplete="email" required>
+                    <div class="err" data-err="email"></div>
+                </div>
+                <div class="row2">
+                    <div class="field">
+                        <label for="phone">Phone number</label>
+                        <input class="input" id="phone" name="phone" type="tel" inputmode="tel" autocomplete="tel"
+                            placeholder="08012345678" required>
+                        <div class="err" data-err="phone"></div>
+                    </div>
+                    <div class="field">
+                        <label for="target_year">JAMB target year</label>
+                        <select class="input" id="target_year" name="target_year" required></select>
+                        <div class="err" data-err="target_year"></div>
+                    </div>
+                </div>
+                <div class="field">
+                    <label for="password">Password</label>
+                    <input class="input" id="password" name="password" type="password" autocomplete="new-password"
+                        minlength="8" required>
+                    <div class="err" data-err="password"></div>
+                </div>
+                <div class="field">
+                    <label for="password_confirmation">Confirm password</label>
+                    <input class="input" id="password_confirmation" name="password_confirmation" type="password"
+                        autocomplete="new-password" required>
+                </div>
+                <p class="muted" style="font-size:.88rem;margin:0 0 1rem">By creating an account you agree to our <a
+                        href="terms.html">Terms of Use</a> and <a href="privacy.html">Privacy Policy</a>.</p>
+                <button class="btn btn-primary btn-block" id="submit" type="submit">Create account</button>
+            </form>
+            <p style="margin:1rem 0 0">Already registered? <a href="login.html" id="toLogin">Log in</a></p>
+        </div>
+    </main>
+    <script src="js/config.js"></script>
+    <script type="module" src="js/auth.js"></script>
+</body>
+
+</html>

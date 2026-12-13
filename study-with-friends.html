@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Study with friends – JAMBly</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@700;800&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+    <header id="appHeader"></header>
+
+    <main class="page">
+        <div id="alert" role="alert"></div>
+        <div id="conn" class="alert" hidden style="background:var(--sun-t)">Live updates are offline. We are checking
+            for changes every few seconds instead.</div>
+
+        <!-- 1. Home: join or create -->
+        <section id="home" hidden>
+            <h1 style="font-size:2rem">Study with friends</h1>
+            <p class="muted">Challenge friends on the same questions. Highest score wins.</p>
+            <div class="card">
+                <h3>Join a challenge</h3>
+                <form id="joinForm" novalidate>
+                    <div class="field" style="margin-bottom:.6rem">
+                        <label for="code">Challenge code</label>
+                        <input class="input" id="code" maxlength="12" autocomplete="off" autocapitalize="characters"
+                            placeholder="e.g. ABC123" style="text-transform:uppercase;letter-spacing:.1em">
+                    </div>
+                    <button class="btn btn-primary btn-block" type="submit">Join challenge</button>
+                </form>
+            </div>
+            <div class="card" style="margin-top:.9rem">
+                <h3>Start your own</h3>
+                <p class="muted">Pick a subject, set the rules and share the code on WhatsApp.</p>
+                <button class="btn btn-sun btn-block" id="showCreate">Create a challenge</button>
+            </div>
+        </section>
+
+        <!-- 2. Create -->
+        <section id="create" hidden>
+            <h1 style="font-size:2rem">New challenge</h1>
+            <form id="createForm" class="card" novalidate>
+                <div class="field"><label for="subject">Subject</label><select class="input" id="subject">
+                        <option value="">Loading…</option>
+                    </select></div>
+                <div class="field"><label for="topic">Topic</label><select class="input" id="topic" disabled>
+                        <option value="">Choose a subject first</option>
+                    </select></div>
+                <div class="field"><label id="cL">Number of questions</label>
+                    <div class="opts-group" id="countGroup" role="radiogroup" aria-labelledby="cL"></div>
+                </div>
+                <div class="field"><label id="dL">Difficulty</label>
+                    <div class="opts-group" id="diffGroup" role="radiogroup" aria-labelledby="dL"></div>
+                </div>
+                <div class="field"><label id="tL">Duration</label>
+                    <div class="opts-group" id="timeGroup" role="radiogroup" aria-labelledby="tL"></div>
+                </div>
+                <div class="cta-row" style="margin:0">
+                    <button class="btn btn-ghost" type="button" id="cancelCreate">Back</button>
+                    <button class="btn btn-primary" id="createBtn" type="submit" disabled>Create challenge</button>
+                </div>
+            </form>
+        </section>
+
+        <!-- 3. Waiting room -->
+        <section id="lobby" hidden>
+            <div class="card" style="text-align:center">
+                <p class="muted" style="margin:0">Challenge code</p>
+                <div class="code" id="lobbyCode">------</div>
+                <p class="muted" id="lobbyInfo" style="margin:.3rem 0 1rem"></p>
+                <div class="cta-row" style="justify-content:center;margin:0">
+                    <a class="btn btn-sun" id="waShare" target="_blank" rel="noopener noreferrer" href="#">Share on
+                        WhatsApp</a>
+                    <button class="btn btn-ghost" id="copyLink">Copy link</button>
+                </div>
+            </div>
+            <h2 style="font-size:1.3rem;margin-top:1.4rem">In the room (<span id="pCount">0</span>)</h2>
+            <ul class="lb card" id="players" style="padding:0"></ul>
+            <div class="cta-row">
+                <button class="btn btn-ghost" id="readyBtn">I'm ready</button>
+                <button class="btn btn-primary" id="startBtn" hidden>Start challenge</button>
+                <button class="linkbtn" id="leaveBtn">Leave</button>
+            </div>
+            <p class="muted" id="lobbyHint"></p>
+        </section>
+
+        <!-- 4. Challenge -->
+        <section id="play" hidden>
+            <div class="exam-top"><span class="qmeta" id="qCount" style="margin:0"></span>
+                <div class="exam-timer" id="timer" role="timer">--:--</div>
+            </div>
+            <div class="progress" aria-hidden="true" style="margin-top:.6rem"><i id="bar" style="width:0"></i></div>
+            <div class="card" style="margin-top:1rem">
+                <p class="cbt-q" id="qText"></p>
+                <div id="qOpts"></div>
+            </div>
+            <div class="qnav">
+                <button class="btn btn-ghost" id="prevBtn">Previous</button>
+                <button class="btn btn-primary" id="nextBtn">Next</button>
+                <button class="btn btn-sun" id="submitBtn" hidden>Finish</button>
+            </div>
+        </section>
+
+        <!-- 5. Waiting for others / results -->
+        <section id="results" hidden>
+            <div class="card" style="text-align:center">
+                <div class="score" id="rHead" style="font-size:clamp(2rem,10vw,3.2rem)"></div>
+                <p class="muted" id="rSub" style="margin:.4rem 0 0"></p>
+            </div>
+            <h2 style="font-size:1.3rem;margin-top:1.4rem">Ranking</h2>
+            <ol class="lb card" id="ranking" style="padding:0"></ol>
+            <div class="cta-row">
+                <button class="btn btn-primary" id="rematchBtn" hidden>Challenge again</button>
+                <a class="btn btn-ghost" href="study-with-friends.html">New challenge</a>
+            </div>
+            <div class="wa" style="margin:1rem 0" data-whatsapp-block>
+                <div>
+                    <h2 style="font-size:1.3rem">Join our JAMB community on WhatsApp</h2>
+                </div>
+                <a class="btn" data-whatsapp="challenge-results" href="#" target="_blank" rel="noopener noreferrer">Join
+                    the group</a>
+            </div>
+        </section>
+    </main>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/pusher/8.4.0/pusher.min.js" defer></script>
+    <script src="js/config.js"></script>
+    <script type="module" src="js/swf.js"></script>
+</body>
+
+</html>

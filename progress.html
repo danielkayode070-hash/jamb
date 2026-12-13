@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>My progress –JAMBly</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@700;800&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+    <header id="appHeader"></header>
+
+    <main class="page" style="max-width:900px">
+        <div id="alert" role="alert"></div>
+
+        <h1 style="font-size:2rem">My progress</h1>
+        <p class="muted">Worked out from the questions you answered in CBT exams and practice.</p>
+
+        <div id="empty" class="card" hidden>
+            <p style="margin:0 0 1rem">You have no results yet. Answer some practice questions or take a CBT exam, and
+                your progress shows up here.</p>
+            <div class="cta-row" style="margin:0">
+                <a class="btn btn-primary" href="practice.html">Start practising</a>
+                <a class="btn btn-ghost" href="cbt.html">Take CBT</a>
+            </div>
+        </div>
+
+        <div id="content" hidden>
+            <section class="stats">
+                <div class="stat"><span class="stat-n" id="pAnswered">0</span><span class="stat-l">Questions
+                        answered</span></div>
+                <div class="stat"><span class="stat-n" id="pAccuracy">0%</span><span class="stat-l">Accuracy</span>
+                </div>
+                <div class="stat"><span class="stat-n" id="pAverage">0%</span><span class="stat-l">Average score</span>
+                </div>
+                <div class="stat"><span class="stat-n" id="pStreak">0</span><span class="stat-l">Day streak</span></div>
+            </section>
+
+            <div class="card" style="margin-top:.9rem">
+                <div class="qmeta"><span>Flashcards studied</span><span id="pCards"></span></div>
+                <div class="progress"><i id="pCardsBar" style="width:0"></i></div>
+            </div>
+
+            <h2 class="dash-h">By subject</h2>
+            <div id="subjectList"></div>
+
+            <section id="weakBox" hidden>
+                <h2 class="dash-h">Topics to work on</h2>
+                <p class="muted" style="margin-top:-.4rem">Topics where you scored below 60% (at least 3 answers).</p>
+                <div class="fc-list" id="weakList"></div>
+            </section>
+
+            <section id="strongBox" hidden>
+                <h2 class="dash-h">Your strong topics</h2>
+                <ul class="lb card" id="strongList" style="padding:0"></ul>
+            </section>
+
+            <section id="examBox" hidden>
+                <h2 class="dash-h">CBT history</h2>
+                <ul class="lb card" id="examList" style="padding:0"></ul>
+            </section>
+
+            <section id="practiceBox" hidden>
+                <h2 class="dash-h">Practice history</h2>
+                <ul class="lb card" id="practiceList" style="padding:0"></ul>
+            </section>
+        </div>
+    </main>
+
+    <script src="js/config.js"></script>
+    <script type="module" src="js/progress.js"></script>
+</body>
+
+</html>

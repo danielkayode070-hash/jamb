@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Flashcards – JAMBly</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@700;800&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+    <header id="appHeader"></header>
+
+    <main class="page" style="max-width:860px">
+        <div id="alert" role="alert"></div>
+
+        <!-- Browse -->
+        <section id="browse">
+            <h1 style="font-size:2rem">Flashcards</h1>
+            <p class="muted">Short revision cards for every topic. Open one, read it, then mark it as studied.</p>
+
+            <form id="filters" class="card" novalidate>
+                <div class="row2">
+                    <div class="field">
+                        <label for="subject">Subject</label>
+                        <select class="input" id="subject">
+                            <option value="">All subjects</option>
+                        </select>
+                    </div>
+                    <div class="field">
+                        <label for="topic">Topic</label>
+                        <select class="input" id="topic" disabled>
+                            <option value="">All topics</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="field" style="margin:0">
+                    <label for="q">Search flashcards</label>
+                    <input class="input" id="q" type="search" placeholder="e.g. photosynthesis, quadratic"
+                        maxlength="80">
+                </div>
+            </form>
+
+            <div id="progressBox" class="card" style="margin-top:.9rem" hidden>
+                <div class="qmeta"><span id="progLabel">Progress</span><span id="progNums"></span></div>
+                <div class="progress"><i id="progBar" style="width:0"></i></div>
+            </div>
+
+            <div id="list" class="fc-list" aria-live="polite"></div>
+            <button class="btn btn-ghost btn-block" id="moreBtn" hidden style="margin-top:1rem">Load more</button>
+        </section>
+
+        <!-- Study view -->
+        <section id="study" hidden>
+            <div class="toolbar">
+                <button class="btn btn-ghost" id="backBtn" style="min-height:40px">Back to list</button>
+                <span class="muted" id="studyPos"></span>
+            </div>
+            <article class="card fc-card" id="fcCard"></article>
+            <div class="qnav">
+                <button class="btn btn-ghost" id="prevBtn">Previous</button>
+                <button class="btn btn-sun" id="studiedBtn">Mark as studied</button>
+                <button class="btn btn-primary" id="nextBtn">Next</button>
+            </div>
+        </section>
+    </main>
+
+    <script src="js/config.js"></script>
+    <script type="module" src="js/flashcards.js"></script>
+</body>
+
+</html>

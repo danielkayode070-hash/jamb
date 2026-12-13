@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>CBT exam –JAMBly</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@700;800&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+    <header id="appHeader"></header>
+
+    <main class="page" style="max-width:980px">
+        <div id="alert" role="alert"></div>
+
+        <!-- 1. Setup -->
+        <section id="setup" hidden>
+            <h1 style="font-size:2rem">CBT exam</h1>
+            <p class="muted">A timed mock exam like the real UTME. The clock runs on our server, so refreshing the page
+                will not reset it.</p>
+            <form id="setupForm" class="card" novalidate>
+                <div class="field">
+                    <label id="subLabel">Choose up to 4 subjects</label>
+                    <div class="opts-group" id="subjectGroup" role="group" aria-labelledby="subLabel"><span
+                            class="muted">Loading subjects…</span></div>
+                    <div class="err" id="subErr"></div>
+                </div>
+                <div class="field">
+                    <label id="cntLabel">Questions per subject</label>
+                    <div class="opts-group" id="countGroup" role="radiogroup" aria-labelledby="cntLabel"></div>
+                </div>
+                <button class="btn btn-primary btn-block" id="toInstructions" type="submit" disabled>Continue</button>
+            </form>
+        </section>
+
+        <!-- 2. Instructions -->
+        <section id="instructions" hidden>
+            <h1 style="font-size:2rem">Before you start</h1>
+            <div class="card">
+                <ul style="margin:0;padding-left:1.2rem;display:grid;gap:.5rem">
+                    <li>You have <strong id="insTime">a fixed time</strong> for the whole exam. The timer is controlled
+                        by the server.</li>
+                    <li>Switch between subjects using the subject tabs.</li>
+                    <li>Use the question palette to jump to any question. Blue means answered, yellow means marked for
+                        review.</li>
+                    <li>You can change an answer any time before you submit.</li>
+                    <li>When time runs out, your exam is submitted automatically.</li>
+                    <li>Correct answers are not shown during the exam.</li>
+                </ul>
+            </div>
+            <div class="cta-row">
+                <button class="btn btn-ghost" id="backBtn">Back</button>
+                <button class="btn btn-primary" id="startExam">I understand, start exam</button>
+            </div>
+        </section>
+
+        <!-- 3. Exam -->
+        <section id="exam" hidden>
+            <div class="exam-top">
+                <div class="tabs" id="subjectTabs" role="tablist" aria-label="Subjects"></div>
+                <div class="exam-timer" id="timer" role="timer" aria-live="off">--:--</div>
+            </div>
+            <div class="exam-grid">
+                <div>
+                    <div class="card">
+                        <div class="qmeta"><span id="qCount"></span><label class="check"><input type="checkbox"
+                                    id="flagBox"> Mark for review</label></div>
+                        <p class="cbt-q" id="qText"></p>
+                        <div id="qOpts"></div>
+                    </div>
+                    <div class="qnav">
+                        <button class="btn btn-ghost" id="prevBtn">Previous</button>
+                        <button class="btn btn-primary" id="nextBtn">Next</button>
+                    </div>
+                </div>
+                <aside class="card">
+                    <h3 style="margin-bottom:.6rem">Question palette</h3>
+                    <div class="qpal" id="qPal"></div>
+                    <p class="muted" style="font-size:.85rem;margin:.8rem 0"><span id="ansTotal">0</span> of <span
+                            id="qTotal">0</span> answered</p>
+                    <button class="btn btn-sun btn-block" id="submitBtn">Submit exam</button>
+                </aside>
+            </div>
+        </section>
+
+        <!-- 4. Results -->
+        <section id="results" hidden>
+            <div class="card" style="text-align:center">
+                <p class="muted" style="margin:0">Your exam result</p>
+                <div class="score" id="rScore">0/0</div>
+                <p id="rPercent" style="font-weight:700;margin:.4rem 0 .2rem"></p>
+                <p class="muted" id="rTime" style="margin:0 0 1rem"></p>
+                <div class="cta-row" style="justify-content:center;margin:0">
+                    <button class="btn btn-primary" id="againBtn">Take another exam</button>
+                    <a class="btn btn-ghost" href="practice.html">Practise weak topics</a>
+                </div>
+            </div>
+            <h2 style="font-size:1.4rem;margin-top:1.5rem">Score by subject</h2>
+            <div id="rSubjects" class="card"></div>
+            <div id="reviewBox" hidden>
+                <h2 style="font-size:1.4rem;margin-top:1.5rem">Review your answers</h2>
+                <div class="tabs" id="reviewTabs" style="margin:.6rem 0 1rem"></div>
+                <div id="reviewList"></div>
+            </div>
+            <div class="wa" style="margin:1rem 0" data-whatsapp-block>
+                <div>
+                    <h2 style="font-size:1.3rem">Join our JAMB community on WhatsApp</h2>
+                </div>
+                <a class="btn" data-whatsapp="cbt-results" href="#" target="_blank" rel="noopener noreferrer">Join the
+                    group</a>
+            </div>
+        </section>
+    </main>
+
+    <script src="js/config.js"></script>
+    <script type="module" src="js/cbt.js"></script>
+</body>
+
+</html>

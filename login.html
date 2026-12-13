@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Log in – JAMBly</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@700;800&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+    <main class="auth">
+        <div class="auth-card">
+            <a href="index.html" class="brand" style="margin-bottom:1rem">
+                <span data-logo class="brand-mark" aria-hidden="true">J</span><span data-site-name>JAMB Prep</span>
+            </a>
+            <h1 style="font-size:1.8rem">Welcome back</h1>
+            <div id="msg" role="alert"></div>
+            <form id="form" novalidate>
+                <div class="field">
+                    <label for="email">Email</label>
+                    <input class="input" id="email" name="email" type="email" autocomplete="email" required>
+                    <div class="err" data-err="email"></div>
+                </div>
+                <div class="field">
+                    <label for="password">Password</label>
+                    <input class="input" id="password" name="password" type="password" autocomplete="current-password"
+                        required>
+                    <div class="err" data-err="password"></div>
+                </div>
+                <div class="field check"><input type="checkbox" id="remember" name="remember"><label for="remember"
+                        style="margin:0;font-weight:500">Remember me</label></div>
+                <button class="btn btn-primary btn-block" id="submit" type="submit">Log in</button>
+            </form>
+            <p style="margin:1rem 0 0"><a href="forgot-password.html">Forgot password?</a></p>
+            <p style="margin:.4rem 0 0">New here? <a href="register.html" id="toRegister">Create an account</a></p>
+        </div>
+    </main>
+    <script src="js/config.js"></script>
+    <script type="module" src="js/auth.js"></script>
+</body>
+
+</html>

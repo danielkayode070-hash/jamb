@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>My profile – {site}</title>
+    <link rel="icon" href="data:,">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@700;800&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+    <header id="appHeader"></header>
+
+    <main class="page">
+        <div id="alert" role="alert"></div>
+
+        <div class="profile-head">
+            <div class="avatar" id="avatar" aria-hidden="true">?</div>
+            <div>
+                <h1 id="pName" style="font-size:1.7rem;margin:0">My profile</h1>
+                <p class="muted" id="pMeta" style="margin:.2rem 0 0"></p>
+            </div>
+        </div>
+
+        <section class="stats" id="pStats" hidden>
+            <div class="stat"><span class="stat-n" id="sAnswered">0</span><span class="stat-l">Questions answered</span>
+            </div>
+            <div class="stat"><span class="stat-n" id="sAccuracy">0%</span><span class="stat-l">Accuracy</span></div>
+            <div class="stat"><span class="stat-n" id="sStreak">0</span><span class="stat-l">Day streak</span></div>
+            <div class="stat"><span class="stat-n" id="sExams">0</span><span class="stat-l">CBT exams</span></div>
+        </section>
+        <p style="margin:.8rem 0 0"><a href="progress.html">See my full progress</a></p>
+
+        <form id="detailsForm" class="card" style="margin-top:1.2rem" novalidate>
+            <h2 style="font-size:1.25rem">My details</h2>
+            <div class="field"><label for="name">Full name</label><input class="input" id="name" name="name"
+                    autocomplete="name" required>
+                <div class="err" data-err="name"></div>
+            </div>
+            <div class="field"><label for="email">Email</label><input class="input" id="email" name="email" type="email"
+                    disabled>
+                <div class="muted" style="font-size:.85rem">Your email cannot be changed here.</div>
+            </div>
+            <div class="row2">
+                <div class="field"><label for="phone">Phone number</label><input class="input" id="phone" name="phone"
+                        type="tel" inputmode="tel" autocomplete="tel" required>
+                    <div class="err" data-err="phone"></div>
+                </div>
+                <div class="field"><label for="target_year">JAMB target year</label><select class="input"
+                        id="target_year" name="target_year" required></select>
+                    <div class="err" data-err="target_year"></div>
+                </div>
+            </div>
+            <button class="btn btn-primary" id="saveDetails" type="submit">Save changes</button>
+        </form>
+
+        <div class="card" style="margin-top:1rem">
+            <h2 style="font-size:1.25rem">Profile photo</h2>
+            <p class="muted" style="margin-top:0">JPG, PNG or WebP, up to 2 MB.</p>
+            <div class="field"><input class="input" id="photo" type="file" accept="image/jpeg,image/png,image/webp">
+                <div class="err" id="photoErr"></div>
+            </div>
+            <button class="btn btn-ghost" id="removePhoto" type="button" hidden>Remove photo</button>
+        </div>
+
+        <form id="passwordForm" class="card" style="margin-top:1rem" novalidate>
+            <h2 style="font-size:1.25rem">Change password</h2>
+            <div class="field"><label for="current_password">Current password</label><input class="input"
+                    id="current_password" name="current_password" type="password" autocomplete="current-password"
+                    required>
+                <div class="err" data-err="current_password"></div>
+            </div>
+            <div class="field"><label for="new_password">New password</label><input class="input" id="new_password"
+                    name="password" type="password" autocomplete="new-password" minlength="8" required>
+                <div class="err" data-err="password"></div>
+            </div>
+            <div class="field"><label for="new_password_confirmation">Confirm new password</label><input class="input"
+                    id="new_password_confirmation" name="password_confirmation" type="password"
+                    autocomplete="new-password" required></div>
+            <button class="btn btn-primary" id="savePassword" type="submit">Change password</button>
+        </form>
+    </main>
+
+    <script src="js/config.js"></script>
+    <script type="module" src="js/profile.js"></script>
+</body>
+
+</html>

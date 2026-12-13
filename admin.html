@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Admin – {site}</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@700;800&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+    <header id="appHeader"></header>
+
+    <main class="page" style="max-width:860px">
+        <div id="alert" role="alert"></div>
+
+        <div id="denied" class="card" hidden>
+            <h1 style="font-size:1.6rem">Admins only</h1>
+            <p>Your account does not have access to this area.</p>
+            <a class="btn btn-primary" href="dashboard.html">Back to dashboard</a>
+        </div>
+
+        <div id="adminArea" hidden>
+            <h1 style="font-size:2rem">Admin</h1>
+            <div class="tabs" id="adminTabs" role="tablist" aria-label="Admin sections" style="margin:1rem 0"></div>
+
+            <!-- Settings (super admin) -->
+            <section id="settingsPane" hidden>
+                <form id="settingsForm" class="card" novalidate>
+                    <h2 style="font-size:1.3rem">Website settings</h2>
+                    <div class="field"><label for="site_name">Website name</label><input class="input" id="site_name"
+                            name="site_name" maxlength="80" required>
+                        <div class="err" data-err="site_name"></div>
+                    </div>
+                    <div class="field"><label for="tagline">Tagline</label><input class="input" id="tagline"
+                            name="tagline" maxlength="150">
+                        <div class="err" data-err="tagline"></div>
+                    </div>
+                    <div class="field"><label for="description">Description</label><textarea class="input"
+                            id="description" name="description" maxlength="500"></textarea>
+                        <div class="err" data-err="description"></div>
+                    </div>
+                    <div class="field"><label for="whatsapp_link">WhatsApp community link</label><input class="input"
+                            id="whatsapp_link" name="whatsapp_link" type="url"
+                            placeholder="https://chat.whatsapp.com/...">
+                        <div class="err" data-err="whatsapp_link"></div>
+                    </div>
+                    <div class="field"><label for="contact_email">Contact email</label><input class="input"
+                            id="contact_email" name="contact_email" type="email">
+                        <div class="err" data-err="contact_email"></div>
+                    </div>
+                    <div class="row2">
+                        <div class="field"><label for="logo_url">Logo link</label><input class="input" id="logo_url"
+                                name="logo_url" type="url" placeholder="https://...">
+                            <div class="err" data-err="logo_url"></div>
+                        </div>
+                        <div class="field"><label for="favicon_url">Favicon link</label><input class="input"
+                                id="favicon_url" name="favicon_url" type="url" placeholder="https://...">
+                            <div class="err" data-err="favicon_url"></div>
+                        </div>
+                    </div>
+                    <h3 style="margin-top:.6rem">Social links</h3>
+                    <div class="row2">
+                        <div class="field"><label for="social_facebook">Facebook</label><input class="input"
+                                id="social_facebook" name="social_links.facebook" type="url">
+                            <div class="err" data-err="social_links.facebook"></div>
+                        </div>
+                        <div class="field"><label for="social_instagram">Instagram</label><input class="input"
+                                id="social_instagram" name="social_links.instagram" type="url">
+                            <div class="err" data-err="social_links.instagram"></div>
+                        </div>
+                        <div class="field"><label for="social_tiktok">TikTok</label><input class="input"
+                                id="social_tiktok" name="social_links.tiktok" type="url">
+                            <div class="err" data-err="social_links.tiktok"></div>
+                        </div>
+                        <div class="field"><label for="social_x">X (Twitter)</label><input class="input" id="social_x"
+                                name="social_links.x" type="url">
+                            <div class="err" data-err="social_links.x"></div>
+                        </div>
+                        <div class="field"><label for="social_youtube">YouTube</label><input class="input"
+                                id="social_youtube" name="social_links.youtube" type="url">
+                            <div class="err" data-err="social_links.youtube"></div>
+                        </div>
+                    </div>
+                    <button class="btn btn-primary btn-block" id="saveSettings" type="submit">Save settings</button>
+                </form>
+            </section>
+
+            <!-- Subjects (super admin, content admin) -->
+            <section id="subjectsPane" hidden>
+                <form id="subjectForm" class="card" novalidate>
+                    <h2 style="font-size:1.3rem" id="subjectFormTitle">Add a subject</h2>
+                    <input type="hidden" id="subjectId">
+                    <div class="field"><label for="s_name">Name</label><input class="input" id="s_name" name="name"
+                            maxlength="100" required>
+                        <div class="err" data-err="name"></div>
+                    </div>
+                    <div class="field"><label for="s_description">Description (optional)</label><input class="input"
+                            id="s_description" name="description" maxlength="500">
+                        <div class="err" data-err="description"></div>
+                    </div>
+                    <div class="field"><label for="s_order">Order in lists (0 shows first)</label><input class="input"
+                            id="s_order" name="sort_order" type="number" min="0" max="65535" value="0">
+                        <div class="err" data-err="sort_order"></div>
+                    </div>
+                    <div class="cta-row" style="margin:0">
+                        <button class="btn btn-primary" id="saveSubject" type="submit">Add subject</button>
+                        <button class="btn btn-ghost" id="cancelEdit" type="button" hidden>Cancel</button>
+                    </div>
+                </form>
+                <h2 style="font-size:1.3rem;margin-top:1.5rem">All subjects</h2>
+                <ul class="lb card" id="subjectList" style="padding:0">
+                    <li class="muted">Loading…</li>
+                </ul>
+            </section>
+
+            <!-- Syllabuses (super admin, content admin) -->
+            <section id="syllabusPane" hidden>
+                <form id="syllabusForm" class="card" novalidate>
+                    <h2 style="font-size:1.3rem">Upload a syllabus</h2>
+                    <p class="muted">One PDF per subject, for example "Mathematics Syllabus.pdf".</p>
+                    <div class="field"><label for="syl_subject">Subject</label><select class="input" id="syl_subject"
+                            name="subject_id"></select>
+                        <div class="err" data-err="subject_id"></div>
+                    </div>
+                    <div class="field"><label for="syl_file">Syllabus PDF (up to 20 MB)</label><input class="input"
+                            id="syl_file" name="file" type="file" accept="application/pdf">
+                        <div class="err" data-err="file"></div>
+                    </div>
+                    <button class="btn btn-primary" id="uploadSyllabus" type="submit">Upload PDF</button>
+                </form>
+                <h2 style="font-size:1.3rem;margin-top:1.5rem">Uploaded syllabuses</h2>
+                <button class="btn btn-sun" id="processAll" type="button" style="margin-bottom:.8rem">Process all
+                    waiting PDFs</button>
+                <ul class="lb card" id="syllabusList" style="padding:0">
+                    <li class="muted">Loading…</li>
+                </ul>
+            </section>
+
+            <!-- Import topics without AI (super admin, content admin) -->
+            <section id="importPane" hidden>
+                <form id="importForm" class="card" novalidate>
+                    <h2 style="font-size:1.3rem">Import topics</h2>
+                    <p class="muted">Add a subject's topics from text, with no AI reading involved. Existing topics with
+                        the same name are updated, never deleted.</p>
+                    <div class="field"><label for="imp_subject">Subject</label><select class="input" id="imp_subject"
+                            name="subject_id"></select>
+                        <div class="err" data-err="subject_id"></div>
+                    </div>
+                    <div class="field"><label for="imp_file">Load from a text file (optional)</label><input
+                            class="input" id="imp_file" type="file" accept=".txt,text/plain"></div>
+                    <div class="field">
+                        <label for="imp_text">Topics</label>
+                        <textarea class="input" id="imp_text" name="text" rows="12"
+                            placeholder="# Section I: Algebra&#10;## Sets&#10;- Types of sets&#10;- Venn diagrams&#10;* Solve problems involving cardinality of sets"></textarea>
+                        <div class="err" data-err="text"></div>
+                    </div>
+                    <details style="margin-bottom:1rem">
+                        <summary style="cursor:pointer;font-weight:700">How to write it</summary>
+                        <p class="muted" style="margin:.5rem 0 0">One item per line:<br>
+                            <code># Section name</code> starts a section<br>
+                            <code>## Topic name</code> starts a topic<br>
+                            <code>- Subtopic</code> adds a subtopic to the topic above<br>
+                            <code>* Objective</code> adds a "Candidates should be able to..." line to the topic above
+                        </p>
+                    </details>
+                    <label class="check" style="margin-bottom:1rem"><input type="checkbox" id="imp_generate"
+                            name="generate" checked> Also write summaries, flashcards and questions for every
+                        topic</label>
+                    <button class="btn btn-primary" id="importBtn" type="submit">Import topics</button>
+                </form>
+            </section>
+
+            <!-- JAMB updates (super admin, content admin) -->
+            <section id="updatesPane" hidden>
+                <form id="updForm" class="card" novalidate>
+                    <h2 style="font-size:1.3rem" id="updFormTitle">Post a JAMB update</h2>
+                    <input type="hidden" id="updId">
+                    <div class="field"><label for="upd_title">Title</label><input class="input" id="upd_title"
+                            name="title" maxlength="200">
+                        <div class="err" data-err="title"></div>
+                    </div>
+                    <div class="field"><label for="upd_category">Category</label><select class="input" id="upd_category"
+                            name="category"></select>
+                        <div class="err" data-err="category"></div>
+                    </div>
+                    <div class="field"><label for="upd_excerpt">Short preview (optional)</label><input class="input"
+                            id="upd_excerpt" name="excerpt" maxlength="300">
+                        <div class="err" data-err="excerpt"></div>
+                    </div>
+                    <div class="field"><label for="upd_body">Message</label><textarea class="input" id="upd_body"
+                            name="body" rows="8" maxlength="20000"
+                            placeholder="Write the update. Leave a blank line between paragraphs."></textarea>
+                        <div class="err" data-err="body"></div>
+                    </div>
+                    <label class="check" style="margin-bottom:1rem"><input type="checkbox" id="upd_publish" checked>
+                        Publish now (untick to save as a draft)</label>
+                    <div class="cta-row" style="margin:0">
+                        <button class="btn btn-primary" id="updSave" type="submit">Post update</button>
+                        <button class="btn btn-ghost" id="updCancel" type="button" hidden>Cancel</button>
+                    </div>
+                </form>
+                <h2 style="font-size:1.3rem;margin-top:1.5rem">All updates</h2>
+                <ul class="lb card" id="updList" style="padding:0">
+                    <li class="muted">Loading…</li>
+                </ul>
+            </section>
+
+            <!-- Users (super admin only) -->
+            <section id="usersPane" hidden>
+                <div class="stats" style="margin-bottom:1rem">
+                    <div class="stat"><span class="stat-n" id="us_total">0</span><span class="stat-l">Total users</span>
+                    </div>
+                    <div class="stat"><span class="stat-n" id="us_students">0</span><span class="stat-l">Students</span>
+                    </div>
+                    <div class="stat"><span class="stat-n" id="us_admins">0</span><span class="stat-l">Admins</span>
+                    </div>
+                    <div class="stat"><span class="stat-n" id="us_new">0</span><span class="stat-l">New this week</span>
+                    </div>
+                </div>
+                <form id="userFilters" class="card" novalidate>
+                    <div class="row2">
+                        <div class="field"><label for="u_q">Search</label><input class="input" id="u_q" type="search"
+                                maxlength="80" placeholder="Name, email or phone"></div>
+                        <div class="field"><label for="u_role">Role</label>
+                            <select class="input" id="u_role">
+                                <option value="">All roles</option>
+                                <option value="student">Student</option>
+                                <option value="super_admin">Super admin</option>
+                                <option value="content_admin">Content admin</option>
+                                <option value="moderator">Moderator</option>
+                                <option value="analytics_admin">Analytics admin</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="field" style="margin:0"><label for="u_status">Status</label>
+                        <select class="input" id="u_status">
+                            <option value="">All</option>
+                            <option value="active">Active</option>
+                            <option value="inactive">Deactivated</option>
+                        </select>
+                    </div>
+                </form>
+                <ul class="lb card" id="userList" style="padding:0;margin-top:1rem">
+                    <li class="muted">Loading…</li>
+                </ul>
+                <div class="cta-row" style="align-items:center">
+                    <button class="btn btn-ghost" id="uPrev" type="button" style="min-height:40px">Previous</button>
+                    <span class="muted" id="uPage"></span>
+                    <button class="btn btn-ghost" id="uNext" type="button" style="min-height:40px">Next</button>
+                </div>
+            </section>
+
+            <!-- Reported questions (super admin, content admin, moderator) -->
+            <section id="reportsPane" hidden>
+                <h2 style="font-size:1.3rem">Reported questions</h2>
+                <p class="muted">Questions students flagged as wrong or unclear, most reported first. Fix a question,
+                    hide it from students, or clear the reports if it is fine.</p>
+                <div id="reportList">
+                    <p class="muted">Loading…</p>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <script src="js/config.js"></script>
+    <script type="module" src="js/admin.js"></script>
+</body>
+
+</html>

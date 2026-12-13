@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Dashboard – {site}</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@700;800&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+    <header id="appHeader"></header>
+
+    <main class="page" style="max-width:960px">
+        <div id="alert" role="alert"></div>
+
+        <section>
+            <p class="muted" id="dYear" style="margin:0" hidden></p>
+            <h1 id="dHello" style="font-size:clamp(1.8rem,6vw,2.6rem);margin-bottom:.3rem">Welcome</h1>
+            <p class="muted">Pick up where you stopped, or start something new.</p>
+        </section>
+
+        <!-- Stats (filled when /dashboard responds) -->
+        <section class="stats" id="stats" hidden>
+            <div class="stat"><span class="stat-n" id="sStreak">0</span><span class="stat-l">Day streak</span></div>
+            <div class="stat"><span class="stat-n" id="sAttempted">0</span><span class="stat-l">Questions
+                    answered</span></div>
+            <div class="stat"><span class="stat-n" id="sAverage">0%</span><span class="stat-l">Average score</span>
+            </div>
+            <div class="stat"><span class="stat-n" id="sRank">-</span><span class="stat-l">Leaderboard rank</span></div>
+        </section>
+
+        <h2 class="dash-h">Quick actions</h2>
+        <nav class="actions" aria-label="Quick actions">
+            <a class="action a-blue" href="practice.html"><strong>Practice questions</strong><span>Drill a
+                    topic</span></a>
+            <a class="action a-ink" href="cbt.html"><strong>Start CBT</strong><span>Timed mock exam</span></a>
+            <a class="action a-green" href="flashcards.html"><strong>Flashcards</strong><span>Quick revision</span></a>
+            <a class="action a-sun" href="study-with-friends.html"><strong>Study with friends</strong><span>Challenge a
+                    friend</span></a>
+            <a class="action a-plain" href="progress.html"><strong>View progress</strong><span>Strong and weak
+                    topics</span></a>
+            <a class="action a-plain" href="updates.html"><strong>JAMB updates</strong><span>News and
+                    deadlines</span></a>
+            <a class="action a-plain" href="profile.html"><strong>My profile</strong><span>Photo, details,
+                    password</span></a>
+        </nav>
+
+        <section id="progress" hidden>
+            <h2 class="dash-h">Progress by subject</h2>
+            <div class="card" id="progressList"></div>
+        </section>
+
+        <section id="recommended" hidden>
+            <h2 class="dash-h">Topics to study next</h2>
+            <div class="fc-list" id="recList"></div>
+        </section>
+
+        <section id="recent" hidden>
+            <h2 class="dash-h">Recent results</h2>
+            <ul class="lb card" id="recentList" style="padding:0"></ul>
+        </section>
+
+        <section id="updatesBox" hidden>
+            <h2 class="dash-h">Latest JAMB updates</h2>
+            <div class="updates" id="updatesList"></div>
+        </section>
+
+        <div class="wa" style="margin:2rem 0 0" data-whatsapp-block>
+            <div>
+                <h2 style="font-size:1.3rem">Join our JAMB community on WhatsApp</h2>
+                <p>Reminders, tips and news from other candidates.</p>
+            </div>
+            <a class="btn" data-whatsapp="dashboard" href="#" target="_blank" rel="noopener noreferrer">Join the
+                group</a>
+        </div>
+    </main>
+
+    <script src="js/config.js"></script>
+    <script type="module" src="js/dashboard.js"></script>
+</body>
+
+</html>

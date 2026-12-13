@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>JAMBly– Practice, CBT and study for JAMB UTME</title>
+    <meta name="description"
+        content="Practise JAMB UTME questions, take timed CBT exams, revise with flashcards and challenge your friends.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@700;800&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+
+    <header class="nav">
+        <div class="wrap nav-in">
+            <a href="index.html" class="brand">
+                <span data-logo class="brand-mark" aria-hidden="true">J</span>
+                <span data-site-name>JAMBly</span>
+            </a>
+            <button class="nav-toggle" id="navToggle" aria-expanded="false" aria-controls="navLinks">Menu</button>
+            <nav class="nav-links" id="navLinks" aria-label="Main">
+                <a href="#features">Features</a>
+                <a href="#how">How it works</a>
+                <a href="#subjects">Subjects</a>
+                <a href="#updates" id="navUpdates" hidden>JAMB updates</a>
+                <a href="login.html">Log in</a>
+                <a href="register.html" class="btn btn-primary">Register free</a>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        <!-- Hero -->
+        <section class="hero">
+            <div class="wrap hero-grid">
+                <div>
+                    <h1>Practise like it's the <em>real</em> UTME.</h1>
+                    <p class="lead" data-description>Timed CBT exams, topic practice, revision flashcards and live
+                        challenges with your friends, all built around the official JAMB syllabus.</p>
+                    <div class="cta-row">
+                        <a class="btn btn-primary" href="register.html?next=practice.html"
+                            data-guard="practice.html">Start practising</a>
+                        <a class="btn btn-sun" href="register.html?next=cbt.html" data-guard="cbt.html">Take CBT</a>
+                        <a class="btn btn-ghost" href="register.html?next=studywithfriends.html"
+                            data-guard="studywithfriends.html">Study with friends</a>
+                    </div>
+                    <p class="hero-note">Free to join. Works well on a phone and on slow networks.</p>
+                </div>
+
+                <!-- Interactive sample question -->
+                <div class="cbt" aria-label="Sample CBT question">
+                    <div class="cbt-top">
+                        <span>Mathematics · Question 7 of 40</span>
+                        <span class="cbt-timer" id="demoTimer" aria-label="Time remaining">34:12</span>
+                    </div>
+                    <div class="cbt-body">
+                        <p class="cbt-q">Solve x² − 5x + 6 = 0.</p>
+                        <div id="demoOpts">
+                            <button class="opt" data-k="A"><b>A</b> x = 1 or x = 6</button>
+                            <button class="opt" data-k="B"><b>B</b> x = 2 or x = 3</button>
+                            <button class="opt" data-k="C"><b>C</b> x = −2 or x = −3</button>
+                            <button class="opt" data-k="D"><b>D</b> x = 5 or x = 6</button>
+                        </div>
+                        <div class="cbt-explain" id="demoExplain" hidden>(x − 2)(x − 3) = 0, so x = 2 or x = 3.</div>
+                    </div>
+                    <div class="palette" aria-hidden="true" id="demoPalette"></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Features -->
+        <section class="section" id="features">
+            <div class="wrap">
+                <h2>Everything a UTME candidate needs</h2>
+                <p class="lead">From reading a topic to beating your friends on the leaderboard, in one place.</p>
+                <div class="bento">
+                    <div class="tile big">
+                        <h3>CBT exams</h3>
+                        <p>Real exam feel: server-timed, question palette, mark for review, automatic submission and
+                            instant results.</p>
+                    </div>
+                    <div class="tile big">
+                        <h3>Study with friends</h3>
+                        <p>Create a challenge, share the code on WhatsApp, wait in the lobby and race on the same
+                            questions.</p>
+                    </div>
+                    <div class="tile green">
+                        <h3>JAMB practice</h3>
+                        <p>Choose a subject, topic, difficulty and number of questions.</p>
+                    </div>
+                    <div class="tile sun">
+                        <h3>AI study materials</h3>
+                        <p>Topic summaries, key points and worked examples from the syllabus.</p>
+                    </div>
+                    <div class="tile">
+                        <h3>Flashcards</h3>
+                        <p>Short revision cards for every topic. Mark them studied as you go.</p>
+                    </div>
+                    <div class="tile">
+                        <h3>Live leaderboards</h3>
+                        <p>Watch ranks change in real time during competitive exams.</p>
+                    </div>
+                    <div class="tile green">
+                        <h3>Progress tracking</h3>
+                        <p>See your strong and weak topics and what to study next.</p>
+                    </div>
+                    <div class="tile sun">
+                        <h3>JAMB updates</h3>
+                        <p>Registration news, dates and announcements in one feed.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Subjects (loaded from the API; hidden if none) -->
+        <section class="section" id="subjects" hidden style="padding-top:0">
+            <div class="wrap">
+                <h2>Subjects you can practise</h2>
+                <div class="chips" id="subjectChips"></div>
+            </div>
+        </section>
+
+        <!-- How it works -->
+        <section class="section" id="how">
+            <div class="wrap">
+                <h2>How it works</h2>
+                <ol class="steps">
+                    <li>
+                        <div><strong>Create an account</strong><span>Free, with your email and phone number.</span>
+                        </div>
+                    </li>
+                    <li>
+                        <div><strong>Choose your subjects</strong><span>Pick the subjects in your UTME
+                                combination.</span></div>
+                    </li>
+                    <li>
+                        <div><strong>Study the syllabus</strong><span>Read summaries, examples and flashcards per
+                                topic.</span></div>
+                    </li>
+                    <li>
+                        <div><strong>Practise questions</strong><span>Drill one topic at a time and see
+                                explanations.</span></div>
+                    </li>
+                    <li>
+                        <div><strong>Take CBT exams</strong><span>Sit timed mock exams with automatic marking.</span>
+                        </div>
+                    </li>
+                    <li>
+                        <div><strong>Track your progress</strong><span>Find weak topics and focus on them.</span></div>
+                    </li>
+                    <li>
+                        <div><strong>Challenge friends</strong><span>Compete with a code and see who wins.</span></div>
+                    </li>
+                </ol>
+            </div>
+        </section>
+
+        <!-- Latest JAMB updates (loaded from the API; hidden if none) -->
+        <section class="section" id="updates" hidden style="padding-top:0">
+            <div class="wrap">
+                <h2>Latest JAMB updates</h2>
+                <div class="updates" id="updatesList"></div>
+            </div>
+        </section>
+
+        <!-- WhatsApp community (link from website_settings; hidden if not set) -->
+        <section class="section" style="padding-top:0" data-whatsapp-block>
+            <div class="wrap">
+                <div class="wa">
+                    <div>
+                        <h2>Join our JAMB community on WhatsApp</h2>
+                        <p>Get reminders, study tips and news with other candidates.</p>
+                    </div>
+                    <a class="btn" data-whatsapp="home" href="#" target="_blank" rel="noopener noreferrer">Join the
+                        group</a>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="footer" id="contact">
+        <div class="wrap">
+            <div class="foot-grid">
+                <div>
+                    <h3 data-site-name>JAMBly</h3>
+                    <p data-tagline>Study smarter for UTME.</p>
+                    <p>Contact: <a data-contact href="contact.html">support</a></p>
+                </div>
+                <div>
+                    <li><a href="about.html">About</a></li>
+                    <li><a href="contact.html">Contact</a></li>
+                    <li><a href="privacy.html">Privacy Policy</a></li>
+                    <li><a href="terms.html">Terms of Use</a></li>
+                </div>
+                <div>
+                    <h3>Explore</h3>
+                    <ul>
+                        <li><a href="#features">Features</a></li>
+                        <li><a href="#how">How it works</a></li>
+                        <li><a href="#subjects">Subjects</a></li>
+                        <li><a href="updates.html">JAMB updates</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h3>Account</h3>
+                    <ul>
+                        <li><a href="login.html">Log in</a></li>
+                        <li><a href="register.html">Register</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h3>Community</h3>
+                    <ul data-social>
+                        <li data-whatsapp-block><a data-whatsapp="footer"
+                                href="https://chat.whatsapp.com/D9QAJlsKJBS5mTVfPvR8aI" target="_blank"
+                                rel="noopener noreferrer">WhatsApp group</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="foot-bot">© <span id="year"></span> <span data-site-name>JAMB Prep</span>. Not affiliated with
+                JAMB.</div>
+        </div>
+    </footer>
+
+    <script src="js/config.js"></script>
+    <script type="module" src="js/landing.js"></script>
+</body>
+
+</html>
